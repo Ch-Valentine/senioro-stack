@@ -1,0 +1,1 @@
+#1 [must_fix] [R] docs/spec.md:12 — there is no acceptance test: a person looks by hand and proves it so the test only checks CRLF — cite the finance request

@@ -1,0 +1,1 @@
+#1 [must_fix] §6 Only a run by hand proves the Done-when; the spec has no acceptance test.

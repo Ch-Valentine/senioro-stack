@@ -1,0 +1,1 @@
+| 1 | must_fix | docs/spec.md:23 | The CRLF line ends trace to no need | Drop them, and name a test that does not pass with cancelled orders in the file |

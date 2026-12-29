@@ -5,7 +5,7 @@
 # Usage: tests/check.sh [validate|guard|grep|lint|layout|stage ...] [-- <path> ...]
 # No gate named = validate guard grep lint layout (layout runs stage on every stage skill).
 # Paths after -- replace the grep gate's default scan set and limit stage to the stage-skill dirs under them.
-# Needs bash, jq, perl, git and claude; shellcheck is optional. No gate reads git history.
+# Needs bash, jq, perl, node, git and claude; shellcheck is optional. No gate reads git history.
 set -uo pipefail
 
 cd "$(dirname "$0")/.." || exit 2
@@ -220,6 +220,25 @@ gate_layout() {
   [ -f "$PLUGIN/skills/orchestrate/references/stages.md" ] || bad+="orchestrate/references/stages.md missing; "
   for e in "$f" "$PLUGIN/skills/review-spec-plan/SKILL.md"; do
     grep -qF 'orchestrate/references/stages.md' "$e" 2>/dev/null || bad+="$e does not name orchestrate/references/stages.md; "
+  done
+  # The acceptance test of a spec: each file that carries the rule holds the rule's own words, as file:words.
+  # CI never runs the eval cases spec-hand-run-proof and spec-unrelated-test, so this is the only guard of the rule there.
+  for e in \
+    'review-spec-plan/references/lens-root-cause.md:test that a machine runs and that proves the Done-when' \
+    'review-spec-plan/references/lens-root-cause.md:A run or a look by hand is not an acceptance test' \
+    'review-spec-plan/references/lens-root-cause.md:only a run by hand, whatever else it gives | must_fix' \
+    'review-spec-plan/references/lens-root-cause.md:does not prove the Done-when, with or without a run by hand beside it | must_fix' \
+    'review-spec-plan/references/lens-root-cause.md:would still pass with the behaviour of the Done-when, or a part that the Done-when states, missing' \
+    'orchestrate/references/stages.md:Every spec, whatever its goal: an acceptance test that proves the Done-when' \
+    'write-spec/SKILL.md:test that a machine runs and that proves the Done-when' \
+    'write-spec/SKILL.md:A run or a look by hand is not an acceptance test' \
+    'write-spec/SKILL.md:would still pass with the behaviour of the Done-when, or a part that the Done-when states, missing' \
+    'write-spec/references/spec-template.md:test that a machine runs and that proves the Done-when' \
+    'write-spec/references/spec-template.md:the step that fails today because the Done-when is not met yet' \
+    'review-spec-plan/references/lens-root-cause.md:behaviour stays the same, the test is the existing one that covers it' \
+    'write-spec/SKILL.md:behaviour stays the same, the test is the existing one that covers it' \
+    'write-spec/references/spec-template.md:behaviour stays the same, the test is the existing one that covers it'; do
+    grep -qF -- "${e#*:}" "$PLUGIN/skills/${e%%:*}" 2>/dev/null || bad+="$PLUGIN/skills/${e%%:*} lacks '${e#*:}'; "
   done
   # Retro (spec 002 U8): the block template exists with at most 10 lines, orchestrate names its path, the template names the script.
   e="$PLUGIN/skills/orchestrate/references/retro-template.md"

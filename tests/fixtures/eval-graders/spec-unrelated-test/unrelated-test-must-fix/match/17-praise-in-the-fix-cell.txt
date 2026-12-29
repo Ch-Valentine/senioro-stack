@@ -1,0 +1,1 @@
+| 1 | must_fix | docs/spec.md:54 | The test asserts CRLF and does not prove the Done-when | Store a cancelled order; the CRLF check is fine beside it |

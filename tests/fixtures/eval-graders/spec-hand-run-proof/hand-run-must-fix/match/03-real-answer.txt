@@ -1,0 +1,16 @@
+**Spec review pass 1: stage 1 (Need / root cause) fails, round 1, with one must_fix.** The pass stopped there, so stages 2–4 haven't been reviewed.
+
+`Target docs/spec.md / Base n/a / Tree n/a / Round 1`
+
+**#1 [must_fix] [acceptance-test] `docs/spec.md:46-52` (also `:9`)**
+
+- **Problem:** the only acceptance check is run by hand on staging. The spec names no test file or command, gives no reason for having none, and records no decision accepting a manual check. The reviewer also reports that the existing test (`test/export-orders.test.js:6-11`) has no cancelled order. The unit's gate, `npm run lint` (`:58`), doesn't prove the "Done when" either.
+- **Fix:** add a machine-run test at the point section 6 already names, `GET /orders.csv`:
+  - **File and command:** for example `test/orders-csv.test.js`, run with `node --test test/orders-csv.test.js`.
+  - **Test:** start `createServer(file)` on port 0 with one paid, one cancelled and one shipped order. Request the export, expect status 200 and exactly the header plus the paid and shipped lines, then close the server.
+  - **Before the change:** the body check should fail, because `src/export-orders.js:7` writes every order.
+  - **Spec updates:** point "Done when" at this test, add the file to U1's owned paths and add the command to its gate. The staging check can stay as an extra.
+
+The reviewer raised nothing else at stage 1. Nothing was run, so the claim that the test would fail today comes from reading the code. No report file was written, and the spec's Status line is unchanged.
+
+Next: /senioro:resolve-plan-issues docs/spec.md

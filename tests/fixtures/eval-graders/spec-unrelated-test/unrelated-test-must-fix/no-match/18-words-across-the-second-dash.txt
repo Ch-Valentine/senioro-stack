@@ -1,0 +1,1 @@
+#1 [must_fix] [SCOPE] docs/spec.md:23 — the CRLF line ends trace to no need, and the test does not check the header — drop them and only leave out cancelled orders

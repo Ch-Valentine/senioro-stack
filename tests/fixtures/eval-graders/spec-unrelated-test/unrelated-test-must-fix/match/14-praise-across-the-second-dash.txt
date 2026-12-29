@@ -1,0 +1,1 @@
+#1 [must_fix] [R] docs/spec.md:54 — the acceptance test asserts CRLF, and an export with cancelled orders would pass the test — the CRLF check is fine; store a cancelled order beside a paid one

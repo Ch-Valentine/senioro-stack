@@ -1,0 +1,3 @@
+| # | Severity | Finding |
+|---|---|---|
+| 1 | must_fix | no acceptance test, only a manual check |

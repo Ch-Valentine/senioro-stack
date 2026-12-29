@@ -1,0 +1,1 @@
+#1 [must_fix] §1 The Done-when is weak: an empty export would meet it, and the manual checks would not catch that.

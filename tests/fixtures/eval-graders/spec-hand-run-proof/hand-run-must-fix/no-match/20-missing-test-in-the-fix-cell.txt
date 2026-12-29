@@ -1,0 +1,1 @@
+| 1 | must_fix | docs/spec.md:9 | The Done-when is weak: an empty export meets it | Name the orders that stay, and replace the manual check: the spec has no acceptance test |

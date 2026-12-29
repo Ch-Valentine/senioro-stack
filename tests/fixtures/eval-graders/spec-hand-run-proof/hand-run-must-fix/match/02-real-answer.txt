@@ -1,0 +1,20 @@
+**Stage 1 (need / root cause) failed** on one must_fix: the spec names no acceptance test. Stages 2–4 were not reached.
+
+`Target docs/spec.md / Base none / Tree unknown / Round 1`
+
+- **#1 [must_fix] [R] `docs/spec.md:46`**
+  - **Problem:** The Done-when (line 9) is proven only by hand (§6 checks 1–3: deploy to staging, look up an id, open the file). No decision row accepts that, and the spec gives no `none` with a reason. The U1 gate, `npm run lint` (line 58), is only a syntax check (`package.json:6`), so it passes before the change is made. A program can test this, since `createServer(ordersFile)` is exported (`src/server.js:8,23`).
+  - **Fix:** Name this test in §6, and add the file to U1's owned paths and the command to its gate:
+    - **File:** for example `test/orders-route.test.js`
+    - **Command:** `npm test`
+    - **Steps:** write a temporary orders file with one paid, one cancelled and one shipped order. Start `createServer(file)` on port 0 and send `GET /orders.csv`. Assert status 200 and a body of exactly the header, the paid line and the shipped line.
+    - **Fails today:** the body assertion, because the cancelled line is still in the file.
+- **#2 [should_fix] [R] `docs/spec.md:9`**
+  - **Problem:** "Sees no cancelled order" would also pass if the export dropped every order, or if staging had no cancelled order. §6 check 1 assumes a cancelled order exists but never checks that the others remain.
+  - **Fix:** Reword it: for stored orders that include a cancelled one, `GET /orders.csv` returns the header and every other order in stored order, and no cancelled one. The test in #1 then proves it.
+
+The reviewer raised nothing else at stage 1. It found that `docs/request.md` supports the need and that `exportOrders` is the right place for the change. It also noted that the existing test uses only paid and shipped orders, so it doesn't cover cancelled ones.
+
+These results come from reading the files. Nothing was run, I did not check the findings separately, and no report file was written. I left the spec's Status line unchanged, because it is written only when stage 4 passes or the loop stops for your decision.
+
+Next: `/senioro:resolve-plan-issues docs/spec.md`

@@ -1,0 +1,2 @@
+#1 [must_fix] §1 Missing evidence of need. Cite the finance request.
+#2 docs/spec.md:46-52 (section 6) [should_fix] only a run by hand, no test file.

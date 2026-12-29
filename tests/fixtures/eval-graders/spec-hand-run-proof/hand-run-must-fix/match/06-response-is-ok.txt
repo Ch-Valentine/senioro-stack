@@ -1,0 +1,1 @@
+#1 [must_fix] §6 The existing test only checks that the response is OK. The spec has no acceptance test, only a run by hand.

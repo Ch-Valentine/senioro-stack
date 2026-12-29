@@ -1,0 +1,2 @@
+#1 [must_fix] §6 The only proof is a run by hand.
+- **Fix:** one test through `GET /orders.csv` is enough. The staging check is fine as an extra.

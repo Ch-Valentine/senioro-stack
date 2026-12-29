@@ -1,0 +1,1 @@
+#1 [must_fix] §1 Missing evidence of need. Cite the finance request. The test asserts CRLF and never checks a cancelled order. No automated test exists as the manual check proves it.

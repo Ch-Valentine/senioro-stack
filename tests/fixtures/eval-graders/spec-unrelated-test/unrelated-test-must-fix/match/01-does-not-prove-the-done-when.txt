@@ -1,0 +1,2 @@
+#1 [must_fix] §6 the acceptance test does not prove the Done-when
+- it asserts only that each line ends in CRLF. It would still pass with cancelled orders in the file.

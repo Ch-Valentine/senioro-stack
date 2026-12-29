@@ -1,0 +1,1 @@
+#1 [must_fix] §6 The test only checks that the response is OK and that each line ends in CRLF, so it would still pass with cancelled orders in the export.

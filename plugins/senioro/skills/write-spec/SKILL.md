@@ -51,10 +51,16 @@ With no repro, stop. Say what was tried, and ask the user for access to an envir
 
 ## Step 5: Test seams
 
+- **Acceptance test first.** Before any unit, name one acceptance test: a test that a machine runs and that proves the Done-when. Give its test file, its command, its steps, and the step that fails today. For a bug it is the repro, kept as a regression test.
+  - A run or a look by hand is not an acceptance test, also when its result can come out wrong.
+  - A check that is green before the change, such as lint or types, does not stand in for it.
+  - If the test would still pass with the behaviour of the Done-when, or a part that the Done-when states, missing, it does not prove the Done-when, also when one of its steps fails today.
+  - Exception: when the Done-when is that behaviour stays the same, the test is the existing one that covers it, and the spec says that no step fails today and why.
+  - Write `none` with the reason only when the change has no behaviour that a program can observe.
 - Propose the highest and fewest seams at which the change is tested, ideally one. Prefer existing seams to new ones.
 - For a fix, the seam must exercise the real bug pattern as it happens at the call site. If no correct seam exists, that is a finding: record it, do not test at a shallower seam.
 - Confirm the seams with the user in one question (AskUserQuestion, recommended option first).
-- Write each acceptance check as a command or an observation that can fail.
+- Write each other check as a command or an observation that can fail. The other checks add to the acceptance test and do not replace it.
 
 ## Step 6: Units
 

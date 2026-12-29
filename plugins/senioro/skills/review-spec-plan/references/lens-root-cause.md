@@ -46,6 +46,26 @@ A feature, change or refactor has no bug to reproduce, so validate the need inst
 - Every part of the plan traces to the need; a part justified only by the chosen solution is scope creep.
 - An unevidenced need or an unfalsifiable Done-when is a must_fix; a thin one is a should_fix.
 
+## Every spec: the acceptance test
+
+This part is for specs, whatever their goal; a plan is not held to it. Tell a plan from a spec by the file's title. A file whose kind is unclear counts as a spec.
+
+- The spec names one acceptance test: a test that a machine runs and that proves the Done-when. It gives the test file, the command, the steps, and the step that fails today. For a bug it is the repro, kept as a regression test.
+- A run or a look by hand is not an acceptance test, also when its result can come out wrong.
+- A check that is green before the change, such as lint or types, does not stand in for it.
+- Exception: when the Done-when is that behaviour stays the same, the test is the existing one that covers it, and the spec says that no step fails today and why. That is no finding.
+- `none` with a reason holds only when the change has no behaviour that a program can observe. Judge the reason.
+
+| The spec has no `none` whose reason holds, and | Severity |
+|---|---|
+| it gives no test file, no command, or only a run by hand, whatever else it gives | must_fix |
+| the test it names does not prove the Done-when, with or without a run by hand beside it | must_fix |
+| neither of these, but it lacks the steps, the step that fails today, or both | should_fix |
+
+A test does not prove the Done-when if, as the spec describes it, it would still pass with the behaviour of the Done-when, or a part that the Done-when states, missing. A case that the Done-when does not state is no such part. A step that fails today is no proof by itself: it can fail for another reason. When the spec says too little about the test to tell, the last row applies. The finding names the run by hand, if there is one, and the missing parts. For a test that does not prove the Done-when, it says so in these words, "does not prove the Done-when", and names what the test asserts and what it lets through.
+
+A decision row that accepts a run by hand counts as a recorded decision only when it says that the user decided it. For any other row that accepts one, the must_fix stands without new evidence. This goes before the general rule that a finding against a recorded decision blocks only with new evidence.
+
 ## What makes a good finding
 
 - It cites specific text (a section, a quote or a `path:line`) and explains why it is a problem, not just that it is.

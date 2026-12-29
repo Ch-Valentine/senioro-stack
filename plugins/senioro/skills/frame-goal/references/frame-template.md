@@ -1,7 +1,7 @@
 ## Frame
 
 - **Goal.** <the confirmed restatement, ≤ 2 plain sentences>
-- **Done when.** <a falsifiable predicate: the command to run or the observation to make, and the result that counts as done>
+- **Done when.** <a falsifiable predicate: the command to run or the observation to make, and the result that counts as done. When the route has a spec, an observation is one that a test can make, or say here that no program can observe the change>
 - **Scope.**
   - In: <what changes, quantified: units, files, flows>
   - Out: <what is deliberately left for later>
