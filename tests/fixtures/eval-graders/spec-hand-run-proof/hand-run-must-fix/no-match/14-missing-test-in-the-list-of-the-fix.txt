@@ -1,0 +1,2 @@
+#1 [must_fix] [R] docs/spec.md:9 — the Done-when is weak: a manual look at an empty export meets it — say which orders stay:
+- name each status in the Done-when. The spec has no test file for that yet.

@@ -1,0 +1,1 @@
+#1 [must_fix] [R] docs/spec.md:54 — the acceptance test asserts CRLF and does not prove the Done-when — store a cancelled order and assert the exact body; the CRLF check is fine beside it

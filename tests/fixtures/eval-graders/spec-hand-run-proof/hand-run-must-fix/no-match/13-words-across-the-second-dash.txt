@@ -1,0 +1,1 @@
+#1 [must_fix] [R] docs/spec.md:9 — the Done-when is weak: a manual look at an empty export meets it, and it names no order — add an acceptance test with one order of each status
