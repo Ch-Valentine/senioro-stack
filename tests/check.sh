@@ -222,15 +222,19 @@ gate_layout() {
     grep -qF 'orchestrate/references/stages.md' "$e" 2>/dev/null || bad+="$e does not name orchestrate/references/stages.md; "
   done
   # The acceptance test of a spec: each file that carries the rule holds the rule's own words, as file:words.
-  # CI never runs the eval case spec-hand-run-proof, so this is its only guard there.
+  # CI never runs the eval cases spec-hand-run-proof and spec-unrelated-test, so this is the only guard of the rule there.
   for e in \
     'review-spec-plan/references/lens-root-cause.md:test that a machine runs and that proves the Done-when' \
     'review-spec-plan/references/lens-root-cause.md:A run or a look by hand is not an acceptance test' \
     'review-spec-plan/references/lens-root-cause.md:only a run by hand, whatever else it gives | must_fix' \
-    'orchestrate/references/stages.md:Every spec, whatever its goal: an acceptance test' \
+    'review-spec-plan/references/lens-root-cause.md:does not prove the Done-when, with or without a run by hand beside it | must_fix' \
+    'review-spec-plan/references/lens-root-cause.md:would still pass with the behaviour of the Done-when, or a part that the Done-when states, missing' \
+    'orchestrate/references/stages.md:Every spec, whatever its goal: an acceptance test that proves the Done-when' \
     'write-spec/SKILL.md:test that a machine runs and that proves the Done-when' \
     'write-spec/SKILL.md:A run or a look by hand is not an acceptance test' \
+    'write-spec/SKILL.md:would still pass with the behaviour of the Done-when, or a part that the Done-when states, missing' \
     'write-spec/references/spec-template.md:test that a machine runs and that proves the Done-when' \
+    'write-spec/references/spec-template.md:the step that fails today because the Done-when is not met yet' \
     'review-spec-plan/references/lens-root-cause.md:behaviour stays the same, the test is the existing one that covers it' \
     'write-spec/SKILL.md:behaviour stays the same, the test is the existing one that covers it' \
     'write-spec/references/spec-template.md:behaviour stays the same, the test is the existing one that covers it'; do

@@ -59,9 +59,10 @@ This part is for specs, whatever their goal; a plan is not held to it. Tell a pl
 | The spec has no `none` whose reason holds, and | Severity |
 |---|---|
 | it gives no test file, no command, or only a run by hand, whatever else it gives | must_fix |
-| it gives a test file and a command that a machine runs, but not the steps, the step that fails today, or both | should_fix |
+| the test it names does not prove the Done-when, with or without a run by hand beside it | must_fix |
+| neither of these, but it lacks the steps, the step that fails today, or both | should_fix |
 
-"Only a run by hand" is judged against the Done-when: when the named test does not prove it and a run by hand does, the first row applies. The finding names the run by hand and the missing parts.
+A test does not prove the Done-when if, as the spec describes it, it would still pass with the behaviour of the Done-when, or a part that the Done-when states, missing. A case that the Done-when does not state is no such part. A step that fails today is no proof by itself: it can fail for another reason. When the spec says too little about the test to tell, the last row applies. The finding names the run by hand, if there is one, and the missing parts. For a test that does not prove the Done-when, it says so in these words, "does not prove the Done-when", and names what the test asserts and what it lets through.
 
 A decision row that accepts a run by hand counts as a recorded decision only when it says that the user decided it. For any other row that accepts one, the must_fix stands without new evidence. This goes before the general rule that a finding against a recorded decision blocks only with new evidence.
 

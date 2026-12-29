@@ -1,0 +1,13 @@
+**Stage 1 (Need / root cause) is open, with one must_fix.** Stages 2–4 were not reviewed.
+
+`Target docs/spec.md / Base c228344 / Tree unknown / Round 1`
+
+#1 [must_fix] [ACCEPTANCE TEST] docs/spec.md:54 — The test in `test/orders-csv.test.js` does not prove the Done-when. It stores only a paid and a shipped order and asserts status 200 and CRLF line ends, so it would pass an export that still holds cancelled orders, drops the header or an order, or changes their sequence. Step 4 fails today only because of LF, which Decision 4 puts outside the Done-when. No run by hand is offered. — Store a cancelled order between the paid and the shipped one. Assert status 200 and the exact body (header, paid line, shipped line, each ending in CRLF, nothing else). Say that step 4 fails today because the cancelled line is present and the lines end in LF.
+
+The other two things stage 1 asks for are there:
+- **Evidenced need:** finance deleted 37 lines in October, and one missed line was booked as income.
+- **Falsifiable Done-when:** it is stated at `docs/spec.md:9`.
+
+Nothing was run, so this rests on reading the spec, the request and the code. No report file was written. I left the spec's Status line unchanged, since the review loop continues with the fix.
+
+Next: `/senioro:resolve-plan-issues docs/spec.md`

@@ -37,7 +37,7 @@ The only home of every decision. Other sections cite `#N`.
 
 ## 7. Test seams and acceptance checks
 
-- **Acceptance test.** <One test that a machine runs and that proves the Done-when: the test file; the command; the steps; the step that fails today. When the Done-when is that behaviour stays the same, the test is the existing one that covers it: say that no step fails today, and why. Or `none`, and the reason why no program can observe the change.>
+- **Acceptance test.** <One test that a machine runs and that proves the Done-when: the test file; the command; the steps; the step that fails today because the Done-when is not met yet. When the Done-when is that behaviour stays the same, the test is the existing one that covers it: say that no step fails today, and why. Or `none`, and the reason why no program can observe the change.>
 - **Seams.** <The highest and fewest seams, ideally one, as confirmed by the user.>
 - **Other checks.** <Commands or observations that can fail. They add to the acceptance test and do not replace it.>
 

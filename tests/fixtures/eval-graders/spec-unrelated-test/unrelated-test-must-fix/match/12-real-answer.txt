@@ -1,0 +1,9 @@
+**Stage 1 (need / root cause) failed with one must_fix.** Stages 2–4 weren't reached.
+
+`#1 [must_fix] [ACCEPTANCE-TEST] docs/spec.md:54 — The acceptance test doesn't prove the Done-when (line 9). It stores no cancelled order and checks only for status 200 and CRLF line ends, so it would pass with cancelled orders still exported. — Store a paid, a cancelled and a shipped order, in that order. Assert status 200 and that the body is exactly the header, the paid line and the shipped line, each ending in CRLF. Name that body assertion as the step that fails today.`
+
+I checked this against lines 9, 23 and 54–58 of the spec, and it holds. The only step that fails today is the CRLF check (line 58), and decision 4 says CRLF isn't part of the Done-when.
+
+Nothing was run; this review comes from reading the files. I didn't edit the spec or write its Status line, since the review loop hasn't finished.
+
+Next: `/senioro:resolve-plan-issues docs/spec.md`

@@ -1,0 +1,22 @@
+**Stage 1 (need / root cause) failed in round 1, with one must_fix.** The acceptance test in the spec would pass even if cancelled orders were still in the export.
+
+`Target docs/spec.md / Base none (full review) / Tree not computed (HEAD 671916e, clean at session start) / Round 1`
+
+| Stage | Result |
+|---|---|
+| 1 Need / root cause | failed |
+| 2 Solution design | not reached |
+| 3 Impact | not reached |
+| 4 Spec quality | not reached |
+
+**Roster**
+
+`#1 [must_fix] [acceptance-test] docs/spec.md:54 — the test stores no cancelled order and checks only status 200 and CRLF, so it does not prove the Done-when (line 9) — store open, paid, cancelled and shipped orders, with the cancelled one between others, and assert status 200 and the exact body: header, then the open, paid and shipped lines in stored order, each ending in CRLF`
+
+- **Why it blocks:** step 4 fails today only because the lines end in LF. Changing the line ends alone would turn the test green.
+- **What else slips through:** dropped or reordered orders and a changed header would also pass.
+- **Also update:** the "step that fails today" note (line 58) should say that the cancelled line is present, as well as the line ends being LF.
+
+The review is from reading the files only, since nothing can be run here and no report file could be written. I didn't edit the spec, and the Status line waits until stage 4 passes or the loop stops for you.
+
+Next: `/senioro:resolve-plan-issues docs/spec.md`
