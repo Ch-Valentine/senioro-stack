@@ -66,6 +66,8 @@ Pick the route from this table. An ambiguous case gets one question.
 
 Record the route and the one-line reason.
 
+When the route has a spec, check the Done-when again: an observation in it is one that a test can make, or the frame says that no program can observe the change. If the Done-when changes, the user confirms it again.
+
 ## Step 6: Write the frame
 
 Fill `${CLAUDE_SKILL_DIR}/references/frame-template.md`. Where it goes depends on the route:

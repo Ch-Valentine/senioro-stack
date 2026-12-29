@@ -221,6 +221,18 @@ gate_layout() {
   for e in "$f" "$PLUGIN/skills/review-spec-plan/SKILL.md"; do
     grep -qF 'orchestrate/references/stages.md' "$e" 2>/dev/null || bad+="$e does not name orchestrate/references/stages.md; "
   done
+  # The acceptance test of a spec: each file that carries the rule holds the rule's own words, as file:words.
+  # CI never runs the eval case spec-hand-run-proof, so this is its only guard there.
+  for e in \
+    'review-spec-plan/references/lens-root-cause.md:test that a machine runs and that proves the Done-when' \
+    'review-spec-plan/references/lens-root-cause.md:A run or a look by hand is not an acceptance test' \
+    'review-spec-plan/references/lens-root-cause.md:only a run by hand, whatever else it gives | must_fix' \
+    'orchestrate/references/stages.md:Every spec, whatever its goal: an acceptance test' \
+    'write-spec/SKILL.md:test that a machine runs and that proves the Done-when' \
+    'write-spec/SKILL.md:A run or a look by hand is not an acceptance test' \
+    'write-spec/references/spec-template.md:test that a machine runs and that proves the Done-when'; do
+    grep -qF -- "${e#*:}" "$PLUGIN/skills/${e%%:*}" 2>/dev/null || bad+="$PLUGIN/skills/${e%%:*} lacks '${e#*:}'; "
+  done
   # Retro (spec 002 U8): the block template exists with at most 10 lines, orchestrate names its path, the template names the script.
   e="$PLUGIN/skills/orchestrate/references/retro-template.md"
   { [ -f "$e" ] && [ "$(wc -l < "$e")" -le 10 ]; } || bad+="orchestrate/references/retro-template.md is missing or has more than 10 lines; "
