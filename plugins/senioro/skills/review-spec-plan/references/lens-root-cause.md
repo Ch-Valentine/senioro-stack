@@ -53,6 +53,7 @@ This part is for specs, whatever their goal; a plan is not held to it. Tell a pl
 - The spec names one acceptance test: a test that a machine runs and that proves the Done-when. It gives the test file, the command, the steps, and the step that fails today. For a bug it is the repro, kept as a regression test.
 - A run or a look by hand is not an acceptance test, also when its result can come out wrong.
 - A check that is green before the change, such as lint or types, does not stand in for it.
+- Exception: when the Done-when is that behaviour stays the same, the test is the existing one that covers it, and the spec says that no step fails today and why. That is no finding.
 - `none` with a reason holds only when the change has no behaviour that a program can observe. Judge the reason.
 
 | The spec has no `none` whose reason holds, and | Severity |
@@ -60,7 +61,7 @@ This part is for specs, whatever their goal; a plan is not held to it. Tell a pl
 | it gives no test file, no command, or only a run by hand, whatever else it gives | must_fix |
 | it gives a test file and a command that a machine runs, but not the steps, the step that fails today, or both | should_fix |
 
-The finding names the run by hand and the missing parts.
+"Only a run by hand" is judged against the Done-when: when the named test does not prove it and a run by hand does, the first row applies. The finding names the run by hand and the missing parts.
 
 A decision row that accepts a run by hand counts as a recorded decision only when it says that the user decided it. For any other row that accepts one, the must_fix stands without new evidence. This goes before the general rule that a finding against a recorded decision blocks only with new evidence.
 

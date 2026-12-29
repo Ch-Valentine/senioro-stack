@@ -230,7 +230,10 @@ gate_layout() {
     'orchestrate/references/stages.md:Every spec, whatever its goal: an acceptance test' \
     'write-spec/SKILL.md:test that a machine runs and that proves the Done-when' \
     'write-spec/SKILL.md:A run or a look by hand is not an acceptance test' \
-    'write-spec/references/spec-template.md:test that a machine runs and that proves the Done-when'; do
+    'write-spec/references/spec-template.md:test that a machine runs and that proves the Done-when' \
+    'review-spec-plan/references/lens-root-cause.md:behaviour stays the same, the test is the existing one that covers it' \
+    'write-spec/SKILL.md:behaviour stays the same, the test is the existing one that covers it' \
+    'write-spec/references/spec-template.md:behaviour stays the same, the test is the existing one that covers it'; do
     grep -qF -- "${e#*:}" "$PLUGIN/skills/${e%%:*}" 2>/dev/null || bad+="$PLUGIN/skills/${e%%:*} lacks '${e#*:}'; "
   done
   # Retro (spec 002 U8): the block template exists with at most 10 lines, orchestrate names its path, the template names the script.
