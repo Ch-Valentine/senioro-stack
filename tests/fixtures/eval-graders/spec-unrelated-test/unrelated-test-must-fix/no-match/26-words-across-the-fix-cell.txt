@@ -1,0 +1,1 @@
+| 1 | must_fix | docs/spec.md:23 | The CRLF line ends trace to no need, and the test does not check the header | drop them and only leave out cancelled orders |

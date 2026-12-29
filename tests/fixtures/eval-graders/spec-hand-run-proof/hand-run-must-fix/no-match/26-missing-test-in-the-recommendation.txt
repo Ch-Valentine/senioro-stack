@@ -1,0 +1,2 @@
+#1 [must_fix] docs/spec.md:9 The Done-when is weak.
+- **Recommendation:** name the orders; there is no acceptance test yet, only a manual check.
