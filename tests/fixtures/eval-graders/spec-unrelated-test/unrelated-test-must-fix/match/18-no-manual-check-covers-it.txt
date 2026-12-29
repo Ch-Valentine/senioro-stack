@@ -1,1 +1,0 @@
-#1 [must_fix] docs/spec.md:54 — the test asserts CRLF; it does not prove the Done-when, and no manual check covers it either — store one

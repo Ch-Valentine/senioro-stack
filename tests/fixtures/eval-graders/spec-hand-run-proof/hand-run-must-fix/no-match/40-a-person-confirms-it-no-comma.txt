@@ -1,0 +1,1 @@
+#1 [must_fix] [R] docs/spec.md:12 — there is no automated test: a person opens the export by hand and confirms the behaviour so nothing more is needed — cite the finance request

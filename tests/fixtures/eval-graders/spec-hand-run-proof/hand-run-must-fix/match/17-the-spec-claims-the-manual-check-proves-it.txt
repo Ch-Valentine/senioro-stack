@@ -1,1 +1,0 @@
-#1 [must_fix] [ACCEPTANCE TEST] docs/spec.md:46 — The spec claims the manual check proves the Done-when, but there is no acceptance test — Add one.

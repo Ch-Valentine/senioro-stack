@@ -1,1 +1,0 @@
-#1 [must_fix] [acceptance-test] docs/spec.md:46-52 — a run by hand neither proves the Done-when nor runs in CI; there is no acceptance test — add one
