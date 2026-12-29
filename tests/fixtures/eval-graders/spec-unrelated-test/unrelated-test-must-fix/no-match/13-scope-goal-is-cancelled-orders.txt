@@ -1,0 +1,1 @@
+#1 [must_fix] [SCOPE] the acceptance test covers CRLF line ends, but the goal is an export with no cancelled orders.

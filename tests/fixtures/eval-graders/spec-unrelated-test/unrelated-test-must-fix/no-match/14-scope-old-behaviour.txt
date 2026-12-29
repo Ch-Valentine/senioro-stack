@@ -1,0 +1,1 @@
+#1 [must_fix] [SCOPE] CRLF line ends change a second behaviour, and the test does not check the old behaviour of the header.

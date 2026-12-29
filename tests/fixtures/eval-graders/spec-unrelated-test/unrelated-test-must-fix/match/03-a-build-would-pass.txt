@@ -1,0 +1,1 @@
+#1 [must_fix] §6 The acceptance test asserts CRLF; a build that keeps cancelled orders would pass it.

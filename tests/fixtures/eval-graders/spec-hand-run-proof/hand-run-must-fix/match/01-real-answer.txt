@@ -1,0 +1,20 @@
+**Stage 1 (need / root cause) failed in round 1**, with one must_fix. Stages 2–4 weren't reviewed, so this says nothing yet about design, impact or spec quality.
+
+**Roster** (Target `docs/spec.md`, Base none, Tree unavailable, Round 1)
+
+- **#1 [must_fix] [R] `docs/spec.md:46`: the spec has no acceptance test.**
+  - **Problem:** §6 is only a manual check on staging. It names no test file or command, gives no reason for having none, and no decision accepts a manual check. U1's gate, `npm run lint`, is only a syntax check and already passes before the change (judged from `package.json:6`, not run).
+  - **Fix:** name a machine-run test in §6, for example `node --test test/export-route.test.js`:
+    - Start `createServer(file)` with one paid, one cancelled and one shipped order.
+    - Request `GET /orders.csv`, then assert status 200 and the exact body: header, paid line, shipped line.
+    - It should fail today because the cancelled line is still there.
+    - Add the test file to U1's owned paths and the test to its gate.
+- **#2 [should_fix] [R] `docs/spec.md:9`: "Done when" is too weak.**
+  - **Problem:** "sees no cancelled order" and acceptance check 3 (line 52) would both pass if the export returned only the header.
+  - **Fix:** also require that every order that isn't cancelled is still in the file, with the same columns and header.
+
+The reviewer found the rest of stage 1 sound: the need is backed by `docs/request.md:5-9`, `exportOrders` is the right place for the change, and facts F1–F4 match the files they cite.
+
+No report file was written because this session can't write one, so the roster above is the only copy. I left the spec's Status line unchanged, since it's written only when stage 4 passes or the review loop stops for your decision.
+
+Next: /senioro:resolve-plan-issues docs/spec.md

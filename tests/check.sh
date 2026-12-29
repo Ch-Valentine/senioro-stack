@@ -5,7 +5,7 @@
 # Usage: tests/check.sh [validate|guard|grep|lint|layout|stage ...] [-- <path> ...]
 # No gate named = validate guard grep lint layout (layout runs stage on every stage skill).
 # Paths after -- replace the grep gate's default scan set and limit stage to the stage-skill dirs under them.
-# Needs bash, jq, perl, git and claude; shellcheck is optional. No gate reads git history.
+# Needs bash, jq, perl, node, git and claude; shellcheck is optional. No gate reads git history.
 set -uo pipefail
 
 cd "$(dirname "$0")/.." || exit 2

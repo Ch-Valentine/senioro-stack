@@ -1,0 +1,2 @@
+#1 [must_fix] §2 the CRLF line ends trace to no need.
+- **Fix:** drop them, and name a test that does not pass with cancelled orders in the file.
